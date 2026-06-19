@@ -1,0 +1,73 @@
+---
+import { site } from '../data/site';
+---
+
+<form
+  class="space-y-6"
+  action="https://formspree.io/f/PLACEHOLDER"
+  method="POST"
+>
+  <p class="text-sm text-charcoal/60">
+    Connect a form service (e.g. Formspree) by replacing the form action URL. Messages will go to {site.email}.
+  </p>
+
+  <div>
+    <label for="name" class="mb-2 block text-sm font-medium text-charcoal">Name</label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      required
+      class="w-full rounded-lg border border-ivory-dark bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-teal focus:ring-2 focus:ring-teal/20"
+      placeholder="Your name"
+    />
+  </div>
+
+  <div>
+    <label for="email" class="mb-2 block text-sm font-medium text-charcoal">Email</label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      required
+      class="w-full rounded-lg border border-ivory-dark bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-teal focus:ring-2 focus:ring-teal/20"
+      placeholder="you@company.com"
+    />
+  </div>
+
+  <div>
+    <label for="interest" class="mb-2 block text-sm font-medium text-charcoal">I'm interested in</label>
+    <select
+      id="interest"
+      name="interest"
+      class="w-full rounded-lg border border-ivory-dark bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-teal focus:ring-2 focus:ring-teal/20"
+    >
+      <option value="executive-coaching">Executive Coaching</option>
+      <option value="team-coaching">Team & C-Suite Coaching</option>
+      <option value="hr-consulting">HR Consulting</option>
+      <option value="training">Training & Workshops</option>
+      <option value="programme-design">Bespoke Programme Design</option>
+      <option value="speaking">Speaking</option>
+      <option value="other">Something else</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="message" class="mb-2 block text-sm font-medium text-charcoal">Message</label>
+    <textarea
+      id="message"
+      name="message"
+      rows={5}
+      required
+      class="w-full resize-y rounded-lg border border-ivory-dark bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-teal focus:ring-2 focus:ring-teal/20"
+      placeholder="Tell me a little about what you're looking for..."
+    ></textarea>
+  </div>
+
+  <button
+    type="submit"
+    class="w-full rounded-full bg-terracotta px-8 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-terracotta-light md:w-auto"
+  >
+    Send message
+  </button>
+</form>

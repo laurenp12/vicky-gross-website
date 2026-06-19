@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ProofBar from '../components/ProofBar.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import QuoteBlock from '../components/QuoteBlock.astro';
+import VideoPlaceholder from '../components/VideoPlaceholder.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { site, pillars, services, youtubePlaceholders, endurancePlaceholders } from '../data/site';
+---
+
+<BaseLayout>
+  <Hero
+    tagline={site.name}
+    title={site.tagline}
+    subtitle="Executive coach and HR strategist for leaders who operate at pace — building cultures that perform under pressure, with the discipline of an endurance athlete and the perspective of 38 countries."
+    image="/images/vicky-mountains.jpg"
+    imageAlt="Vicky Gross celebrating at a mountain summit"
+    cta={{ label: 'Book a conversation', href: '/contact' }}
+    secondaryCta={{ label: 'Explore services', href: '/services' }}
+  />
+  <ProofBar />
+
+  <section class="section-padding">
+    <div class="container-narrow">
+      <SectionHeading
+        eyebrow="How I work"
+        title="Bold HR. Human leadership. Built to last."
+        description="People are at the heart of why I do what I do. I bring energy, grit, and a perspective that doesn't settle for how it's always been."
+      />
+      <div class="mt-12 grid gap-8 md:grid-cols-3">
+        {
+          pillars.map((pillar) => (
+            <div class="rounded-2xl border border-ivory-dark bg-white p-6">
+              <h3 class="font-serif text-xl">{pillar.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-charcoal/75">{pillar.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-ivory-dark/50">
+    <div class="container-narrow">
+      <QuoteBlock quote={endurancePlaceholders.quote} attribution="Vicky Gross" />
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container-wide">
+      <SectionHeading
+        eyebrow="Services"
+        title="Coaching, consulting, and training for leaders who mean it"
+        description="From 1:1 executive coaching to bespoke programme design — built for organisations ready to invest in people properly."
+      />
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          services.map((service) => (
+            <ServiceCard
+              title={service.title}
+              summary={service.summary}
+              href={`/services#${service.id}`}
+              compact
+            />
+          ))
+        }
+      </div>
+      <div class="mt-10 text-center">
+        <a href="/services" class="text-sm font-medium text-terracotta transition-colors hover:text-terracotta-light">
+          View all services →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-teal text-ivory">
+    <div class="container-narrow">
+      <SectionHeading
+        eyebrow="The endurance lens"
+        title={endurancePlaceholders.headline}
+        description={endurancePlaceholders.intro}
+        light
+      />
+      <ul class="mt-10 space-y-4">
+        {
+          endurancePlaceholders.items.map((item) => (
+            <li class="flex flex-col gap-1 border-b border-ivory/20 pb-4 sm:flex-row sm:items-baseline sm:justify-between">
+              <span class="font-medium">{item.label}</span>
+              <span class="text-ivory/70">{item.value}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container-wide">
+      <SectionHeading
+        eyebrow="The Gross Perspective"
+        title="Leadership, culture, and life — from a different angle"
+        description="The YouTube channel is launching soon. Subscribe for conversations on HR, endurance, and leading with pace."
+      />
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {youtubePlaceholders.map((video) => <VideoPlaceholder title={video.title} description={video.description} />)}
+      </div>
+      <div class="mt-10 text-center">
+        <a href="/perspective" class="text-sm font-medium text-terracotta transition-colors hover:text-terracotta-light">
+          Visit The Gross Perspective →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>

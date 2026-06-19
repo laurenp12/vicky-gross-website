@@ -1,0 +1,82 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  tagline?: string;
+  image?: string;
+  imageAlt?: string;
+  cta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  overlay?: boolean;
+  compact?: boolean;
+}
+
+const {
+  title,
+  subtitle,
+  tagline,
+  image,
+  imageAlt = '',
+  cta,
+  secondaryCta,
+  overlay = true,
+  compact = false,
+} = Astro.props;
+---
+
+<section class:list={['relative overflow-hidden', compact ? 'min-h-[40vh]' : 'min-h-[85vh]']}>
+  {
+    image && (
+      <img
+        src={image}
+        alt={imageAlt}
+        class="absolute inset-0 h-full w-full object-cover"
+        loading="eager"
+      />
+    )
+  }
+  {
+    image && overlay && (
+      <div class="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/70 to-charcoal/40" />
+    )
+  }
+  {
+    !image && (
+      <div class="absolute inset-0 bg-gradient-to-br from-teal to-charcoal" />
+    )
+  }
+
+  <div class="container-wide relative flex min-h-[inherit] items-center section-padding">
+    <div class:list={['max-w-2xl', image ? 'text-ivory' : 'text-ivory']}>
+      {tagline && <p class="mb-4 text-sm font-medium uppercase tracking-widest text-gold">{tagline}</p>}
+      <h1 class="text-balance text-4xl leading-tight text-ivory md:text-5xl lg:text-6xl">{title}</h1>
+      {subtitle && <p class="mt-6 max-w-xl text-lg text-ivory/85 md:text-xl">{subtitle}</p>}
+      {
+        (cta || secondaryCta) && (
+          <div class="mt-8 flex flex-wrap gap-4">
+            {
+              cta && (
+                <a
+                  href={cta.href}
+                  class="rounded-full bg-terracotta px-7 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-terracotta-light"
+                >
+                  {cta.label}
+                </a>
+              )
+            }
+            {
+              secondaryCta && (
+                <a
+                  href={secondaryCta.href}
+                  class="rounded-full border border-ivory/40 px-7 py-3 text-sm font-semibold text-ivory transition-colors hover:border-ivory hover:bg-ivory/10"
+                >
+                  {secondaryCta.label}
+                </a>
+              )
+            }
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

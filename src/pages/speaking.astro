@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { site, speakingTopics } from '../data/site';
+---
+
+<BaseLayout
+  title={`Speaking | ${site.name}`}
+  description="Book Vicky Gross for keynotes and workshops on leadership, culture, HR strategy, and the endurance mindset."
+>
+  <Hero
+    title="Speaking & workshops"
+    subtitle="Energetic, opinionated, and grounded in real corporate experience — for audiences who want HR and leadership without the fluff."
+    image="/images/vicky-speaking.png"
+    imageAlt="Vicky Gross speaking at an event"
+    compact
+    cta={{ label: 'Enquire about speaking', href: '/contact' }}
+  />
+
+  <section class="section-padding">
+    <div class="container-narrow">
+      <SectionHeading
+        eyebrow="Topics"
+        title="Conversations that move rooms"
+        description="Tailored to your audience — from CHRO forums to leadership offsites to manager development programmes."
+      />
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2">
+        {
+          speakingTopics.map((topic) => (
+            <li class="flex items-start gap-3 rounded-xl border border-ivory-dark bg-white p-5">
+              <span class="font-serif text-xl text-gold" aria-hidden="true">"</span>
+              <span class="text-charcoal/85">{topic}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-padding bg-teal text-ivory">
+    <div class="container-narrow">
+      <SectionHeading eyebrow="Formats" title="How it shows up" light />
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <div class="rounded-xl border border-ivory/20 p-6">
+          <h3 class="font-serif text-lg">Keynotes</h3>
+          <p class="mt-2 text-sm text-ivory/70">45–60 minute talks for conferences, leadership forums, and company events.</p>
+        </div>
+        <div class="rounded-xl border border-ivory/20 p-6">
+          <h3 class="font-serif text-lg">Workshops</h3>
+          <p class="mt-2 text-sm text-ivory/70">Half-day and full-day sessions — interactive, practical, and built for action.</p>
+        </div>
+        <div class="rounded-xl border border-ivory/20 p-6">
+          <h3 class="font-serif text-lg">Panel & fireside</h3>
+          <p class="mt-2 text-sm text-ivory/70">Moderated conversations and Q&A for executive audiences.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container-narrow text-center">
+      <p class="text-lg text-charcoal/75">
+        Interested in having Vicky speak at your event? Share the details and we'll take it from there.
+      </p>
+      <a
+        href="/contact"
+        class="mt-8 inline-block rounded-full bg-terracotta px-8 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-terracotta-light"
+      >
+        Enquire about speaking
+      </a>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>

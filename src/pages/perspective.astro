@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import VideoPlaceholder from '../components/VideoPlaceholder.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { site, youtubePlaceholders, linkedInArticle } from '../data/site';
+---
+
+<BaseLayout
+  title={`The Gross Perspective | ${site.name}`}
+  description="The Gross Perspective — Vicky Gross on leadership, culture, HR, endurance, and life seen from a different angle. YouTube channel launching soon."
+>
+  <Hero
+    tagline="YouTube · Articles · Essays"
+    title="The Gross Perspective"
+    subtitle="Leadership, culture, HR, and life — seen from a different angle. Because the best journeys don't just change your location; they change your perspective."
+    image="/images/vicky-mountains.jpg"
+    imageAlt="Mountain vista representing perspective"
+    compact
+  />
+
+  <section class="section-padding">
+    <div class="container-wide">
+      <SectionHeading
+        eyebrow="YouTube"
+        title="Channel launching soon"
+        description="The Gross Perspective is coming to YouTube. Placeholder episodes below — swap in real embeds once the channel is live."
+      />
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {youtubePlaceholders.map((video) => <VideoPlaceholder title={video.title} description={video.description} />)}
+      </div>
+      <div class="mt-8 rounded-xl border border-dashed border-ivory-dark bg-ivory-dark/30 p-6 text-center text-sm text-charcoal/60">
+        <p>YouTube channel URL not yet live. Update <code class="rounded bg-white px-1.5 py-0.5 text-teal">site.social.youtube</code> in <code class="rounded bg-white px-1.5 py-0.5 text-teal">src/data/site.ts</code> when ready.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-ivory-dark/50">
+    <div class="container-narrow">
+      <SectionHeading eyebrow="Writing" title="Featured writing" />
+      <article class="mt-8 rounded-2xl border border-ivory-dark bg-white p-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-teal">LinkedIn Article · Coming to site</p>
+        <h3 class="mt-3 font-serif text-2xl">{linkedInArticle.title}</h3>
+        <p class="mt-4 text-charcoal/75 leading-relaxed">{linkedInArticle.description}</p>
+        <a
+          href={site.social.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex items-center gap-1 text-sm font-medium text-terracotta transition-colors hover:text-terracotta-light"
+        >
+          Read on LinkedIn →
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container-narrow text-center">
+      <SectionHeading
+        eyebrow="Stay in the loop"
+        title="Want to know when the first episode drops?"
+        description="Get in touch and we'll let you know when The Gross Perspective goes live."
+        align="center"
+      />
+      <a
+        href="/contact"
+        class="mt-8 inline-block rounded-full bg-terracotta px-8 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-terracotta-light"
+      >
+        Get in touch
+      </a>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>

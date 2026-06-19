@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { site, services, coachingProcess } from '../data/site';
+---
+
+<BaseLayout
+  title={`Services | ${site.name}`}
+  description="Executive coaching, team coaching, HR consulting, training workshops, and bespoke programme design for C-suite and corporate leaders."
+>
+  <Hero
+    title="Services built for leaders who operate at pace"
+    subtitle="Coaching, consulting, training, and programme design — for organisations ready to invest in culture and people properly."
+    image="/images/vicky-wine-bar.png"
+    imageAlt="Vicky Gross in an elegant setting"
+    compact
+    cta={{ label: 'Book a conversation', href: '/contact' }}
+  />
+
+  <section class="section-padding">
+    <div class="container-wide space-y-20">
+      {
+        services.map((service) => (
+          <article id={service.id} class="scroll-mt-24">
+            <div class="grid gap-8 lg:grid-cols-3">
+              <div class="lg:col-span-1">
+                <p class="text-xs font-semibold uppercase tracking-widest text-terracotta">{service.title}</p>
+                <h2 class="mt-2 text-2xl md:text-3xl">{service.summary}</h2>
+              </div>
+              <div class="lg:col-span-2">
+                <p class="text-charcoal/80 leading-relaxed">{service.description}</p>
+                <p class="mt-4 text-sm text-charcoal/60">
+                  <strong class="text-charcoal">Who it's for:</strong> {service.forWhom}
+                </p>
+                <div class="mt-6 rounded-xl border border-ivory-dark bg-ivory-dark/30 p-5">
+                  <p class="text-xs font-semibold uppercase tracking-widest text-teal">Details</p>
+                  <dl class="mt-3 space-y-2 text-sm">
+                    {
+                      Object.entries(service.placeholder).map(([key, value]) => (
+                        <div class="flex flex-col gap-0.5 sm:flex-row sm:gap-4">
+                          <dt class="font-medium capitalize text-charcoal sm:w-36">{key.replace(/([A-Z])/g, ' $1').trim()}:</dt>
+                          <dd class="text-charcoal/70">{value}</dd>
+                        </div>
+                      ))
+                    }
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section-padding bg-charcoal text-ivory">
+    <div class="container-narrow">
+      <SectionHeading eyebrow="How we work" title="From discovery to sustained change" align="center" light />
+      <div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        {
+          coachingProcess.map((step) => (
+            <div>
+              <p class="font-serif text-3xl text-gold">{step.step}</p>
+              <h3 class="mt-2 font-serif text-lg text-ivory">{step.title}</h3>
+              <p class="mt-2 text-sm text-ivory/70">{step.description}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-10 text-center text-sm text-ivory/50">
+        Pricing and engagement specifics to be confirmed — start with a complimentary discovery conversation.
+      </p>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>

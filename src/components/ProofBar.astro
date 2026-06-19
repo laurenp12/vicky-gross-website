@@ -1,0 +1,22 @@
+---
+const items = [
+  'MSc Industrial & Organisational Psychology',
+  '38 countries travelled',
+  'UCT Graduate School of Business',
+  "People's Champion (2023)",
+];
+---
+
+<div class="border-y border-ivory-dark bg-teal text-ivory">
+  <div class="container-wide px-6 py-5 md:px-10 lg:px-16">
+    <ul class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-xs font-medium uppercase tracking-wider md:gap-x-8 md:text-sm">
+      {
+        items.map((item) => (
+          <li class="flex items-center gap-4">
+            <span>{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>

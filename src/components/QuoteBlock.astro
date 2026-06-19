@@ -1,0 +1,16 @@
+---
+interface Props {
+  quote: string;
+  attribution?: string;
+  light?: boolean;
+}
+
+const { quote, attribution, light = false } = Astro.props;
+const quoteClass = light ? 'text-ivory' : 'text-charcoal';
+const attrClass = light ? 'text-ivory/70' : 'text-teal';
+---
+
+<blockquote class="relative border-l-4 border-gold py-2 pl-8">
+  <p class:list={['font-serif text-2xl italic leading-relaxed md:text-3xl', quoteClass]}>{quote}</p>
+  {attribution && <cite class:list={['mt-4 block text-sm not-italic', attrClass]}>— {attribution}</cite>}
+</blockquote>

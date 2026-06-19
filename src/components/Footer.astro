@@ -1,0 +1,58 @@
+---
+import { nav, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-ivory-dark bg-charcoal text-ivory">
+  <div class="container-wide section-padding !py-12">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div class="lg:col-span-2">
+        <p class="font-serif text-2xl text-ivory">{site.name}</p>
+        <p class="mt-2 max-w-md text-sm text-ivory/70 italic">{site.tagline}</p>
+        <p class="mt-4 max-w-md text-sm text-ivory/60">{site.description}</p>
+      </div>
+
+      <div>
+        <p class="mb-4 text-xs font-semibold uppercase tracking-widest text-gold">Navigate</p>
+        <ul class="space-y-2">
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} class="text-sm text-ivory/70 transition-colors hover:text-ivory">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <p class="mb-4 text-xs font-semibold uppercase tracking-widest text-gold">Connect</p>
+        <ul class="space-y-2 text-sm text-ivory/70">
+          <li>
+            <a href={`mailto:${site.email}`} class="transition-colors hover:text-ivory">{site.email}</a>
+          </li>
+          <li>
+            <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ivory">
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ivory">
+              Instagram
+            </a>
+          </li>
+          <li>
+            <span class="text-ivory/50">YouTube — The Gross Perspective (coming soon)</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-2 border-t border-ivory/10 pt-8 text-xs text-ivory/50 md:flex-row md:items-center md:justify-between">
+      <p>&copy; {year} {site.name}. All rights reserved.</p>
+      <p>Executive coaching & HR consulting · Johannesburg & virtual</p>
+    </div>
+  </div>
+</footer>

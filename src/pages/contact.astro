@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title={`Contact | ${site.name}`}
+  description="Book a conversation with Vicky Gross — executive coach and HR strategist based in Johannesburg."
+>
+  <Hero
+    title="Let's start with a conversation"
+    subtitle="No pitch — just an honest chat about what you're working on and whether we're the right fit."
+    compact
+  />
+
+  <section class="section-padding">
+    <div class="container-narrow">
+      <div class="grid gap-12 lg:grid-cols-2">
+        <div>
+          <h2 class="font-serif text-2xl">Get in touch</h2>
+          <p class="mt-4 text-charcoal/75 leading-relaxed">
+            Whether you're exploring executive coaching, HR consulting, training, or speaking — I'd love to hear from you. Discovery conversations are complimentary.
+          </p>
+
+          <div class="mt-8 space-y-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-teal">Email</p>
+              <a href={`mailto:${site.email}`} class="text-lg text-terracotta transition-colors hover:text-terracotta-light">
+                {site.email}
+              </a>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-teal">LinkedIn</p>
+              <a
+                href={site.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-charcoal/80 transition-colors hover:text-terracotta"
+              >
+                linkedin.com/in/vickylgross
+              </a>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-teal">Instagram</p>
+              <a
+                href={site.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-charcoal/80 transition-colors hover:text-terracotta"
+              >
+                @visiblyvicky
+              </a>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-teal">Location</p>
+              <p class="text-charcoal/80">Johannesburg, South Africa · Available virtually worldwide</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-ivory-dark bg-white p-6 md:p-8">
+          <h2 class="font-serif text-xl">Send a message</h2>
+          <div class="mt-6">
+            <ContactForm />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

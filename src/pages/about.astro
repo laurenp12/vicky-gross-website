@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import QuoteBlock from '../components/QuoteBlock.astro';
+import TravelGallery from '../components/TravelGallery.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { site, credentials, endurancePlaceholders } from '../data/site';
+---
+
+<BaseLayout
+  title={`About | ${site.name}`}
+  description="Meet Vicky Gross — executive coach, HR strategist, endurance athlete, and avid traveller with perspective from 38 countries."
+>
+  <Hero
+    title="Lead with purpose, pace, and a point of view"
+    subtitle="Independent executive coach and HR strategist based in Johannesburg — helping C-suite leaders and corporate teams build cultures that last."
+    image="/images/vicky-headshot.jpeg"
+    imageAlt="Vicky Gross professional headshot"
+    compact
+    cta={{ label: 'Work with me', href: '/contact' }}
+  />
+
+  <section class="section-padding">
+    <div class="container-narrow">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <SectionHeading eyebrow="My story" title="People are why I do what I do" />
+          <div class="mt-6 space-y-4 text-charcoal/80 leading-relaxed">
+            <p>
+              I'm on a mission to prove that HR isn't just an admin function — it's a strategic powerhouse. One that can shift culture, spark innovation, and drive real business results when done right.
+            </p>
+            <p>
+              After more than a decade leading people functions — from HR business partnering at MultiChoice to Head of People & Culture at Kiron Interactive — I'm now building an independent practice focused on executive coaching, HR consulting, and training for organisations that take people seriously.
+            </p>
+            <p>
+              I lead with purpose, pace, and a point of view because HR deserves more than playing support act. If you're ready to rethink how HR shows up — or how you lead as an executive — I'm here for that conversation.
+            </p>
+          </div>
+        </div>
+        <figure class="overflow-hidden rounded-2xl border border-ivory-dark">
+          <img src="/images/vicky-speaking.png" alt="Vicky Gross speaking at an event" class="w-full object-cover" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-ivory-dark/50">
+    <div class="container-narrow">
+      <SectionHeading eyebrow="Credentials" title="Grounded in psychology, proven in practice" />
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+        {
+          credentials.map((item) => (
+            <li class="flex items-start gap-3 rounded-xl border border-ivory-dark bg-white p-4 text-sm">
+              <span class="mt-1 text-terracotta" aria-hidden="true">✦</span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container-narrow">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <figure class="order-2 overflow-hidden rounded-2xl border border-ivory-dark lg:order-1">
+          <img src="/images/vicky-running.png" alt="Vicky Gross running in a race" class="w-full object-cover" loading="lazy" />
+        </figure>
+        <div class="order-1 lg:order-2">
+          <SectionHeading
+            eyebrow="Endurance & sports"
+            title={endurancePlaceholders.headline}
+            description={endurancePlaceholders.intro}
+          />
+          <ul class="mt-6 space-y-3 text-sm text-charcoal/80">
+            {
+              endurancePlaceholders.items.map((item) => (
+                <li>
+                  <strong class="text-charcoal">{item.label}:</strong> {item.value}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-6 text-sm text-charcoal/70">
+            Avid Springboks fan. Travels for sport as much as for adventure — Rugby World Cup in Paris, international running events, and fixtures across the globe.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-teal text-ivory">
+    <div class="container-narrow">
+      <SectionHeading
+        eyebrow="Travel & perspective"
+        title="38 countries — and counting"
+        description={`The best journeys don't just change your location; they change your perspective. ${site.stats.travelNote}.`}
+        light
+      />
+      <QuoteBlock quote="The best journeys don't just change your location; they change your perspective." light />
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container-wide">
+      <SectionHeading eyebrow="Gallery" title="Moments along the way" align="center" />
+      <div class="mt-12">
+        <TravelGallery />
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>
